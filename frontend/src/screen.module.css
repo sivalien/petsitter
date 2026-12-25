@@ -1,0 +1,108 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color: #233d35;
+    background: #f6f5ee;
+    color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 3px solid #aa5a2c; outline-offset: 3px; }
+
+.header, .layout { width: min(1120px, 90%); margin-inline: auto; }
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 84px;
+    border-bottom: 1px solid #cdd3c8;
+}
+.header strong { font: bold 1.8rem Georgia, serif; letter-spacing: -.05em; }
+.header span { color: #ad552d; }
+.layout { display: grid; gap: 1.4rem; padding-block: 1.5rem 3rem; }
+.intro, .sectionHeader { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.intro h1 { margin: 0; font: normal clamp(1.7rem, 3vw, 2.4rem)/1.15 Georgia, serif; }
+.switchCabinet {
+    padding: .6rem 1rem;
+    color: #294d3f;
+    background: transparent;
+    border: 1px solid #aeb8ac;
+    border-radius: 7px;
+}
+.switchCabinet:hover { background: #e8ebdf; }
+.nav { display: flex; gap: .4rem; flex-wrap: wrap; }
+.nav button { padding: .65rem 1rem; border: 0; border-radius: 7px; color: inherit; background: transparent; }
+.nav button:hover { background: #e8ebdf; }
+.nav button[aria-current=page] { background: #294d3f; color: white; }
+.sectionHeader h2, .sectionHeader .link { margin: 0; }
+.card {
+    padding: clamp(1.5rem, 3.5vw, 3rem);
+    background: #fffefa;
+    border: 1px solid #d6dacd;
+    border-radius: 18px;
+    overflow-wrap: anywhere;
+}
+.card h2 { margin: 0 0 1.5rem; font: normal 2rem Georgia, serif; }
+.card form, .card label { display: grid; gap: .45rem; }
+.card form { gap: 1.1rem; }
+.card label { font-size: .94rem; font-weight: 600; }
+.card input, .card select, .card textarea {
+    width: 100%;
+    padding: .8rem 1rem;
+    color: inherit;
+    border: 1px solid #aeb8ac;
+    border-radius: 7px;
+    background: white;
+}
+.card form button, .action {
+    margin-top: .5rem;
+    padding: .85rem;
+    border: 0;
+    border-radius: 7px;
+    color: white;
+    background: #294d3f;
+    font-weight: 650;
+}
+.card form button:hover, .action:hover { background: #183c2d; }
+.link { padding: .5rem 0; border: 0; background: transparent; color: #365346; text-decoration: underline; }
+.card .link { margin-top: 1rem; }
+.card [role=alert] { color: #972e24; margin-bottom: 0; }
+.card article { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #d6dacd; }
+.card h3 { margin: .5rem 0; }
+.card article p { margin: .3rem 0; }
+
+@media (max-width: 720px) {
+    .header { min-height: 64px; }
+    .nav button { flex: 1 1 45%; }
+}
+
+.card textarea { resize: vertical; }
+.choices { margin: 0; padding: 0; border: 0; }
+.choices legend { padding: 0; font-weight: 600; }
+.choices label, .card .check { display: flex; align-items: center; gap: .6rem; }
+.choices label { margin-top: .5rem; }
+.card input[type=checkbox] { width: auto; accent-color: #294d3f; }
+
+.card form { max-width: 46rem; }
+.card .filters { max-width: none; align-items: end; }
+.card > .link:first-child { margin: 0 0 1rem; }
+@media (min-width: 721px) {
+    .filters { grid-template-columns: 1fr 1fr auto; }
+}
+
+.dateField { display: flex; margin-top: .45rem; gap: .4rem; }
+.dateField > input { min-width: 0; }
+.calendar {
+    position: relative;
+    place-items: center;
+    min-width: 3rem;
+    border: 1px solid #aeb8ac;
+    border-radius: 7px;
+    background: white;
+}
+.calendar:focus-within { outline: 3px solid #aa5a2c; }
+.calendar input { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: pointer; }
+.calendar input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; cursor: pointer; }

@@ -7,6 +7,7 @@ import com.PetSitter.controller.dto.request.LoginRequest
 import com.PetSitter.controller.dto.request.UserRequest
 import com.PetSitter.service.AuthenticationService
 import com.PetSitter.service.UserService
+import jakarta.validation.Valid
 import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.GetMapping
@@ -23,7 +24,7 @@ class UserController(
     private val authenticationService: AuthenticationService
 ) {
     @PostMapping("/register", consumes = ["application/json"])
-    fun register(@RequestBody registerRequest: RegisterRequest) : ResponseEntity<AuthenticationResponse> {
+    fun register(@Valid @RequestBody registerRequest: RegisterRequest) : ResponseEntity<AuthenticationResponse> {
         return ResponseEntity.ok(authenticationService.register(registerRequest))
     }
 

@@ -17,10 +17,16 @@ class OrderRepository(
         return jdbcTemplate.query("select * from orders where id=?", mapper, id).singleOrNull()
     }
 
-    fun create(sitterId: Long, customerId: Long, status: OrderStatus, updatedBy: Long) : Order? {
+    fun createIfAbsent(sitterId: Long, customerId: Long, status: OrderStatus, updatedBy: Long) : Order? {
+        // Оба направления отклика блокируют одно объявление до завершения транзакции.
+        jdbcTemplate.queryForObject("select id from customer where id = ? for update", Long::class.java, customerId)
+        if (findBySitterIdAndCustomerId(sitterId, customerId) != null) {
+            return null
+        }
+
         val now = LocalDateTime.now()
         return namedJdbcTemplate.query(
-            "insert into orders (sitter_id, customer_id, status, created, updated) " +
+            "insert into orders (sitter_id, customer_id, status, created, updated, updated_by) " +
                     "values (:sitterId, :customerId, :status, :now, :now, :updated_by) " +
             "returning id, sitter_id, customer_id, status, created, updated, updated_by",
             mapOf(
@@ -44,7 +50,7 @@ class OrderRepository(
         )
     }
 
-    fun findBySitterIdAndCustomerId(sitterId: Long, customerId: Long) : Order? {
+    private fun findBySitterIdAndCustomerId(sitterId: Long, customerId: Long) : Order? {
         return jdbcTemplate.query(
             "select * from orders where sitter_id=? and customer_id=?",
             mapper,

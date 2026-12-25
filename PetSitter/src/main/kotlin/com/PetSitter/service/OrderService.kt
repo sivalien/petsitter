@@ -88,9 +88,8 @@ class OrderService(
     }
 
     private fun createOrder(userId: Long, sitter: Sitter, customer: Customer) : Order {
-        if (orderRepository.findBySitterIdAndCustomerId(sitterId=sitter.advert.id, customerId = customer.id) != null)
-            throw BadRequestException("this pair of customer and sitter already has an order")
-        return orderRepository.create(sitter.advert.id, customer.id, OrderStatus.PENDING, userId)!!
+        return orderRepository.createIfAbsent(sitter.advert.id, customer.id, OrderStatus.PENDING, userId)
+            ?: throw BadRequestException("this pair of customer and sitter already has an order")
     }
 
     fun getById(id: Long) : Order = orderRepository.getById(id)
@@ -115,15 +114,16 @@ class OrderService(
             orderRepository.setStatus(orderId, OrderStatus.ACCEPTED, userId)
 
             val customerUser = userService.getById(customer.advert.userId)
+            val sitterUser = userService.getById(sitter.advert.userId)
             customerService.disableCustomer(order.customerId)
 
-            return@execute FullUserResponse(userService.getById(order.updatedBy)) to OrderConfirmation(
+            return@execute FullUserResponse(if (toSitter) sitterUser else customerUser) to OrderConfirmation(
                 OrderAction(
                     customer.toCustomerView(customerUser),
-                    SitterResponse(userService.getById(sitter.advert.userId), sitter),
+                    SitterResponse(sitterUser, sitter),
                     toSitter
                 ),
-                customerUser.contacts
+                if (toSitter) customerUser.contacts else sitterUser.contacts
             )
         }!!
 
